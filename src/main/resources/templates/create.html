@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+            rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+            href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+            rel="stylesheet"
+    />
+    <!-- MDB -->
+    <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/8.0.0/mdb.min.css"
+            rel="stylesheet"
+    />
+</head>
+<body style="height:100vh" class="d-flex justify-content-center align-items-center">
+<div>
+    <h1>Thêm mới giao dịch</h1>
+    <form th:action="@{/create}"  th:object="${transaction}" method="POST">
+        <table>
+            <tr>
+                <td>Tên khách hàng</td>
+                <td>
+                    <select th:field="*{customer.customerId}" aria-label="Default select example" class="form-select">
+                        <option value="" disabled selected>Chọn khách hàng</option>
+                        <option th:each="customer : ${customers}" th:value="${customer.customerId}" th:text="${customer.name}"></option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Loại dịch vụ</td>
+                <td><select name="serviceType" class="form-select" aria-label="Default select example">
+                    <option selected>Loại dịch vụ</option>
+                    <option value="Mua nhà">Mua nhà</option>
+                    <option value="Thuê nhà">Thuê nhà</option>
+                    <option value="Mua đất">Mua đất</option>
+                    <option value="Thuê đất">Thuê đất</option>
+                </select></td>
+            </tr>
+            <tr>
+                <td>Ngày giao dịch</td>
+                <td><input name="transactionDate" type="date">
+                    <p class="text-danger" th:if="${#fields.hasErrors('transactionDate')}" th:errorclass="error" th:errors="*{transactionDate}" />
+                </td>
+            </tr>
+            <tr>
+                <td>Đơn giá(VND)</td>
+                <td><input name="unitPrice" type="number">
+                    <p class="text-danger" th:if="${#fields.hasErrors('unitPrice')}" th:errorclass="error" th:errors="*{unitPrice}" />
+                </td>
+            </tr>
+            <tr>
+                <td>Diện tích</td>
+                <td><input name="area" type="number">
+                    <p class="text-danger" th:if="${#fields.hasErrors('area')}" th:errorclass="error" th:errors="*{area}" />
+                </td>
+            </tr>
+            <td></td>
+            <td>
+                <button class="btn btn-success" type="submit">Lưu</button>
+                <a href="/"><button type="button" class="btn btn-warning">Hủy</button></a>
+            </td>
+        </table>
+    </form>
+</div>
+</body>
+</html>
